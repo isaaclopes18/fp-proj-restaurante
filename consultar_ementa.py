@@ -15,13 +15,10 @@ def consultar_ementa(): # interface principal mostrar ao usuario
                 "2. Ementa filtrada\n"
                 "Tipo de consulta: "
                 ).strip()
-        match Consulta: # feito diretamente aqui pela simplicidade do caso
-            case "1": # ajustar esto porque tiene que dar un return, no hacer un print
+        match Consulta:
+            case "1":
                 Consulta_valida = True
-                for codigo, items in ler_ementa.ementa.items():
-                    print(f"codigo: {codigo}")
-                    for item in items.values():
-                        print(f" - {item}")
+                mostrar_ementa()
             case "2":
                 Consulta_valida = True
                 filtrado_ementa()
@@ -41,16 +38,14 @@ def filtrado_ementa():
         match escolha:
             case "1":
                 escolha_valida = True
-                filtros_ementa.filtro_categoria()
+                return(filtros_ementa.filtro_categoria())
             case "2":
                 escolha_valida = True
-                filtros_ementa.filtro_preco()
+                return(filtros_ementa.filtro_preco())
             case "3":
                 escolha_valida = True
-                filtros_ementa.filtro_stock()
+                return(filtros_ementa.filtro_stock())
             case _:
                 print(
                     "Erro. O carater inserido nao é valido. Por favor, volte a tentar.\n"
                 )
-
-consultar_ementa()

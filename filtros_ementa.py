@@ -1,9 +1,7 @@
 import ler_ementa
-import consultar_ementa
 ementa = ler_ementa.ementa
 # O utilizador pode filtrar por categoria, preco (maior ou menor do que x), disponibilidade/quantidade
-# Para quantidade, tener opcion de mayor o menor que x, pero tambien una que sea en existencias y sin stock
-# Outras opcoes poderiam ser uma busqueda por nome ou mostar quantidade abaixo ou acima de x. Implementar se tivermos tempo
+# Outras opcoes poderiam ser uma busqueda por nome 
 
 def filtro_categoria():
     escolha_valida = False
@@ -65,6 +63,37 @@ def filtro_stock():
                 case "2": condicion = stock_prato == 0
                 case "3": condicion = stock_prato >= x
                 case "4": condicion = stock_prato <= x   
+            if condicion:
+                filtracao[codigo] = datos
+        return filtracao
+
+def filtro_preco():
+    escolha_valida = False
+    filtracao = {}
+    while (escolha_valida == False):
+        filtrado_preco = input(
+            "Seleccione como deseja filtrar o preco:\n"
+            "1. Preco igual ou acima de x\n"
+            "2. Preco igual ou debaixo de x\n"
+            "3. Preco igual a x\n"
+            "Escolha(1-3): "
+        ).strip()
+        if (filtrado_preco not in ("1", "2", "3")):
+            print("O valor inserido nao é valido. Por favor, tentar de novo")
+            continue
+        else:
+            try:
+                x = float(input("Insira o valor de x para filtrar(só inteiros): "))
+            except ValueError:
+                print("O valor inserido nao é valido. Por favor, tentar de novo")
+                continue
+        escolha_valida = True 
+        for codigo, datos in ementa.items():
+            preco_prato = datos["preco"]    
+            match filtrado_preco:
+                case "1": condicion = preco_prato >= x
+                case "2": condicion = preco_prato <= x
+                case "3": condicion = preco_prato == x 
             if condicion:
                 filtracao[codigo] = datos
         return filtracao
