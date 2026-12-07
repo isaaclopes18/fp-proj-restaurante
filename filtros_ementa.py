@@ -1,7 +1,9 @@
+import ler_ementa
+ementa = ler_ementa.ementa
 # O utilizador pode filtrar por categoria, preco (maior ou menor do que x), disponibilidade/quantidade
 # Outras opcoes poderiam ser uma busqueda por nome 
 
-def filtro_categoria(ementa):
+def filtro_categoria():
     escolha_valida = False
     filtracao = {}
     while (escolha_valida == False):
@@ -31,7 +33,7 @@ def filtro_categoria(ementa):
                 filtracao[codigo] = datos
         return filtracao
 
-def filtro_stock(ementa):
+def filtro_stock():
     escolha_valida = False
     filtracao = {}
     while (escolha_valida == False):
@@ -65,7 +67,7 @@ def filtro_stock(ementa):
                 filtracao[codigo] = datos
         return filtracao
 
-def filtro_preco(ementa):
+def filtro_preco():
     escolha_valida = False
     filtracao = {}
     while (escolha_valida == False):
@@ -81,7 +83,7 @@ def filtro_preco(ementa):
             continue
         else:
             try:
-                x = float(input("Insira o valor de x para filtrar(ex: 4.50): "))
+                x = float(input("Insira o valor de x para filtrar(só inteiros): "))
             except ValueError:
                 print("O valor inserido nao é valido. Por favor, tentar de novo")
                 continue
