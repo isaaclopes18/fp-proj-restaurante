@@ -1,4 +1,4 @@
-# GRUPO: ...
+# GRUPO: P1N
 
 # Desenvolvam o trabalho neste ficheiro.
 # Podem criar outros ficheiros e importá-los aqui.
@@ -6,6 +6,9 @@
 import sys
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
+
+pedido = {}
+promo_usada = False
 
 def ler_ementa(fname, collection):
     filepath = Path(fname)
@@ -19,8 +22,10 @@ def ler_ementa(fname, collection):
             line = line.strip("\n")
             elementos_separados = line.split(",")
             collection[elementos_separados[0]] = {
-                    "prato": elementos_separados[1], "categoria": elementos_separados[2], 
-                    "preco": elementos_separados[3], "quantidade": elementos_separados[4]
+                    "prato": elementos_separados[1], 
+                    "categoria": elementos_separados[2], 
+                    "preco": float(elementos_separados[3]), 
+                    "quantidade": int(elementos_separados[4])
                     }
             
 
@@ -32,6 +37,21 @@ else:
 ementa = {} # aqui está a ementa guardada. É um diccionario anidado, entao para acceder aos elementos fazemos ementa[codigo][qualidade]. Sendo qualidade prato, categoria, preco, etc 
 ficheiro = sys.argv[1]
 ler_ementa(ficheiro,ementa)
+
+def mostrar_ementa(ementa, categoria=None):
+    encontrou = False
+    for codigo, artigo in ementa.items():
+        if categoria is None or artigo["categoria"].lower() == categoria.lower():
+            encontrou = True
+            print("----------------------------")
+            print(f"Código: {codigo}")
+            print(f"Produto: {artigo['prato']}")
+            print(f"Categoria: {artigo['categoria']}")
+            print(f"Preço: {artigo['preco']:.2f} €")
+            print(f"Doses disponíveis: {artigo['quantidade']}")
+
+        if not encontrou:
+            print("Não foram encontrados produtos nesta categoria.")
 
 def adicionar_pedido(codigo, quantidade, ementa, pedido):
     codigo = codigo.strip().upper()
@@ -60,26 +80,64 @@ def adicionar_pedido(codigo, quantidade, ementa, pedido):
     print(f"{quantidade}x '{nome}' adicionado(s) ao pedido")
     return True
 
-def mostrar_ementa(ementa, categoria=None):
-    
-    for codigo, artigo in ementa.items():
-        if categoria is None or artigo["categoria"].lower() == categoria.lower():
+# calcular total
 
-            print("----------------------------")
-            print(f"Código: {codigo}")
-            print(f"Produto: {artigo['prato']}")
-            print(f"Categoria: {artigo['categoria']}")
-            print(f"Preço: {float(artigo['preco']):.2f} €")
-            print(f"Doses disponíveis: {artigo['quantidade']}")
+def calcular_subtotal(pedido, ementa):
+    subtotal = 0.0
+    for codigo, quantidade in pedido.items():
+        if codigo in ementa:
+            subtotal += ementa[codigo]["preco"] * quantidade
+    return subtotal
+
+def calcular_taxa_entrega(subtotal):
+    if subtotal == 0:
+        return 0.0
+    if subtotal < 20.0
+        return 2.50
+    return 0.0
+
+def calcular_total(subtotal):
+    return subtotal + calcular_taxa_entrega(subtotal)
 
 # PROMO
 
 def verificar_promo_entrada(subtotal, promo_usada):
-    if subtotal > 30 and not promo_usada
+    return subtotal > 30 and not promo_usada:
+
+def emitir_fatura(pedido, ementa):
+    print("--- Fatura Take Away ---")
+    categorias_ordem = ["entrada", "prato", "sobremesa", "bebida"]
+
+    for cat in categorias_ordem:            # pedi ajuda a ai para esta parte
+        linhas_cat = []
+        for codigo, qtd in pedido.items():
+            if codigo, in ementa and ementa[codigo]["categoria"].lower() == cat:
+                artigo = ementa[codigo]
+                preco_uni = artigo["preco"]
+                total_artigo = preco_uni * qtd
+                linhas_cat.append((codigo, artigo["prato"], qtd, preco_uni, total_artigo))
+
+        if len(linhas_cat) > 0:
+            print(f"\n[{cat.upper()}]")
+            for codigo, nome, qtd, preco_unit, total_linha in linhas_cat:
+                print(
+                    f"  {codigo:<6} | {nome:<22} | Qtd: {qtd:<2} | "
+                    f"Unit: {preco_unit:6.2f} € | Total: {total_linha:6.2f} €"
+                )
+
+    subtotal = calcular_subtotal(pedido, ementa)
+    entrega = calcular_taxa_entrega(subtotal)
+    total = calcular_total(subtotal)
+
+    print("--- Resumo ---")
+    print(f"Subtotal:          {subtotal:.2f} €")
+    print(f"Taxa de Entrega:   {entrega:.2f} €")
+    print(f"Total:             {total:.2f} €")
 
 # MENUS
 
 def menu_principal():
+    global promo_usada
     while True:
         print("--- Take Away ---")
         print("1 - Abrir Ementa")
@@ -96,6 +154,8 @@ def menu_principal():
         elif opcao == "3":
             ver_pedido()
         elif opcao == "0":
+            pedido.clear()
+            promo_usada = False
             print("A encerrar a aplicação. Até à próxima!")
             break
         else:
