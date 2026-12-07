@@ -27,15 +27,13 @@ def ler_ementa(fname, collection):
                     "preco": float(elementos_separados[3]), 
                     "quantidade": int(elementos_separados[4])
                     }
-            
-
-if len(sys.argv) < 2:
-    print("Ficheiro nao indicado. Erro")  
-else:
-    ficheiro = "ementa.txt"
 
 ementa = {} # aqui está a ementa guardada. É um diccionario anidado, entao para acceder aos elementos fazemos ementa[codigo][qualidade]. Sendo qualidade prato, categoria, preco, etc 
-ficheiro = sys.argv[1]
+if len(sys.argv) < 2:
+    ficheiro = "ementa.txt"
+else:
+    ficheiro = sys.argv[1]
+
 ler_ementa(ficheiro,ementa)
 
 def mostrar_ementa(ementa, categoria=None):
@@ -92,7 +90,7 @@ def calcular_subtotal(pedido, ementa):
 def calcular_taxa_entrega(subtotal):
     if subtotal == 0:
         return 0.0
-    if subtotal < 20.0
+    if subtotal < 20.0:
         return 2.50
     return 0.0
 
@@ -102,7 +100,7 @@ def calcular_total(subtotal):
 # PROMO
 
 def verificar_promo_entrada(subtotal, promo_usada):
-    return subtotal > 30 and not promo_usada:
+    return subtotal > 30 and not promo_usada
 
 def emitir_fatura(pedido, ementa):
     print("--- Fatura Take Away ---")
@@ -111,7 +109,7 @@ def emitir_fatura(pedido, ementa):
     for cat in categorias_ordem:            # pedi ajuda a ai para esta parte
         linhas_cat = []
         for codigo, qtd in pedido.items():
-            if codigo, in ementa and ementa[codigo]["categoria"].lower() == cat:
+            if codigo in ementa and ementa[codigo]["categoria"].lower() == cat:
                 artigo = ementa[codigo]
                 preco_uni = artigo["preco"]
                 total_artigo = preco_uni * qtd
@@ -258,9 +256,11 @@ def opcoes_ementa():
         if opcao == "1":
             codigo = input("Introduza o código do produto: ")
             print("1 'nome do produto' adicionado ao pedido")
-
-            # função adicionar ao pedido
-
+            qtd_texto = input("Introduza a quantidade: ").strip()
+            if qtd_texto.isdigit():
+                adicionar_pedido(codigo, int(qtd_texto), ementa, pedido)
+            else:
+                print("Quantidade inválida!")
         elif opcao == "0":
             break
         else:
