@@ -4,6 +4,80 @@
 # Podem criar outros ficheiros e importá-los aqui.
 
 import sys
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+
+def ler_ementa(fname, collection):
+    filepath = Path(fname)
+    if not filepath.is_absolute() and len(filepath.parts) == 1:
+        filepath = BASE_DIR / filepath
+
+    with open(filepath) as file:
+        file.readline()
+        i = 1 
+        for line in file:
+            line = line.strip("\n")
+            elementos_separados = line.split(",")
+            collection[elementos_separados[0]] = {
+                    "prato": elementos_separados[1], "categoria": elementos_separados[2], 
+                    "preco": elementos_separados[3], "quantidade": elementos_separados[4]
+                    }
+            
+
+if len(sys.argv) < 2:
+    print("Ficheiro nao indicado. Erro")  
+else:
+    ficheiro = "ementa.txt"
+
+ementa = {} # aqui está a ementa guardada. É um diccionario anidado, entao para acceder aos elementos fazemos ementa[codigo][qualidade]. Sendo qualidade prato, categoria, preco, etc 
+ficheiro = sys.argv[1]
+ler_ementa(ficheiro,ementa)
+
+def adicionar_pedido(codigo, quantidade, ementa, pedido):
+    codigo = codigo.strip().upper()
+    if codigo not in ementa:
+        print("Código de produto inexistente!")
+        return False
+
+    if quantidade <= 0:
+        quantidade = 1
+    doses_disponiveis = ementa[codigo]["quantidade"]
+    qtd_pedido = pedido.get(codigo, 0)
+
+    if qtd_pedido + quantidade > doses_disponiveis:
+        doses_restantes = doses_disponiveis - qtd_pedido
+
+        if doses_restantes <= 0:
+            print("Não há mais doses disponíveis para este artigo!")
+
+        else:
+            print(f"Stock insuficiente! Só pode adicionar mais {doses_restantes} dose(s).")
+
+        return False
+
+    pedido[codigo] = qtd_pedido + quantidade
+    nome = ementa[codigo]["prato"]
+    print(f"{quantidade}x '{nome}' adicionado(s) ao pedido")
+    return True
+
+def mostrar_ementa(ementa, categoria=None):
+    
+    for codigo, artigo in ementa.items():
+        if categoria is None or artigo["categoria"].lower() == categoria.lower():
+
+            print("----------------------------")
+            print(f"Código: {codigo}")
+            print(f"Produto: {artigo['prato']}")
+            print(f"Categoria: {artigo['categoria']}")
+            print(f"Preço: {float(artigo['preco']):.2f} €")
+            print(f"Doses disponíveis: {artigo['quantidade']}")
+
+# PROMO
+
+def verificar_promo_entrada(subtotal, promo_usada):
+    if subtotal > 30 and not promo_usada
+
+# MENUS
 
 def menu_principal():
     while True:
@@ -40,19 +114,19 @@ def menu_ementa():
         opcao = input("Escolha uma opção: ")
 
         if opcao == "1":
-            print("acao: mostrar ementa completa...")
+            mostrar_ementa(ementa)
             opcoes_ementa()
         elif opcao == "2":
-            print("acao: mostrar entradas...")
+            mostrar_ementa(ementa, "entrada")
             opcoes_ementa()
         elif opcao == "3":
-            print("acao: mostrar pratos principais...")
+            mostrar_ementa(ementa, "prato")
             opcoes_ementa()
         elif opcao == "4":
-            print("acao: mostrar sobremesas...")
+            mostrar_ementa(ementa, "sobremesa")
             opcoes_ementa()
         elif opcao == "5":
-            print("acao: mostrar bebidas...")
+            mostrar_ementa(ementa, "bebida")
             opcoes_ementa()
         elif opcao == "0":
             print("A voltar ao menu principal...")
@@ -62,24 +136,24 @@ def menu_ementa():
 
 def menu_promo():
     while True:
-            print("--- Promoções ---")
-            print("1 - Café grátis (Entrada + Prato + Sobremesa)")
-            print("2 - Leve 2 sobremesas iguais e pague 1")
-            print("0 - Voltar")
-    
-            opcao = input("Escolha uma opção: ")
-    
-            if opcao == "1":
-                print("acao: iniciar promo café gratis...")
-                # mostrar entradas e pedir para escolher uma, mostrar prato e escolher 1 e sobremesa e escolher 1
-            elif opcao == "2":
-                print("acao: iniciar promo sobremesa..")
-                # mostrar sobresemas e escolher 1
-            elif opcao == "0":
-                print("A voltar ao menu principal...")
-                break
-            else:
-                print("Opção inválida! Tente novamente.")
+        print("--- Promoções ---")
+        print("1 - Café grátis (Entrada + Prato + Sobremesa)")
+        print("2 - Leve 2 sobremesas iguais e pague 1")
+        print("0 - Voltar")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            print("acao: iniciar promo café gratis...")
+            # mostrar entradas e pedir para escolher uma, mostrar prato e escolher 1 e sobremesa e escolher 1
+        elif opcao == "2":
+            print("acao: iniciar promo sobremesa..")
+            # mostrar sobresemas e escolher 1
+        elif opcao == "0":
+            print("A voltar ao menu principal...")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
 
 def ver_pedido():
     while True:
@@ -90,8 +164,8 @@ def ver_pedido():
         print("1 - Retirar produto")
         print("2 - Eliminar pedido")
         print("3 - Prosseguir para pagamento")
-        # se o produto for superior a 30€ e não tiverem usado outra promo
-        print("4 - Como o seu pedido é superior a 30€, tem uma entrada grátis, escolha esta opção para usufruir desta promoção")
+        if verificar_promo_entrada(subtotal, promo_usada):
+            print("4 - Como o seu pedido é superior a 30€, tem uma entrada grátis, escolha esta opção para usufruir desta promoção")
 
         opcao = input("Escolha uma opção: ")
 
@@ -106,8 +180,10 @@ def ver_pedido():
         elif opcao == "3":
             print("acao: emitir fatura e concluir pedido")
         elif opcao == "4":
-            # mostrar entradas e escolher 1
-            print("acao: Aplicar promo...")
+            codigo = menu_promo_entrada(ementa)
+
+            if codigo is not None:
+                print("Oferta adicionada ao carrinho.")
         else:
             print("Opção inválida! Tente novamente.")
 
@@ -129,6 +205,25 @@ def opcoes_ementa():
             break
         else:
             print("Opção inválida! Tente novamente.")
+
+def menu_promo_entrada():
+    while True:
+        print("--- Escolha uma entrada grátis ---")
+        mostrar_ementa(ementa, "entrada")
+        print("0 - voltar ao carrinho")
+
+        codigo = input("Introduza o codigo da entrada: ")
+
+        if codigo == "0":
+            print("A voltar ao carrinho...")
+            return None
+
+        if codigo in ementa and ementa[codigo]["categoria"].lower() == "entrada":
+            # adicionar ao carrinho
+            return codigo
+
+        print("Código inválido! Escolha uma entrada disponível")
+
 
 def main():
     menu_principal()
