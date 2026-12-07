@@ -13,7 +13,7 @@ def ler_ementa(fname, collection):
             line = line.strip("\n")
             elementos_separados = line.split(",")
             collection[elementos_separados[0]] = {
-                    "prato": elementos_separados[1], 
+                    "nome": elementos_separados[1], 
                     "categoria": elementos_separados[2], 
                     "preco": float(elementos_separados[3]), 
                     "quantidade": int(elementos_separados[4])
