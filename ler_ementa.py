@@ -39,13 +39,4 @@ if len(sys.argv) < 2:
 else:
     ficheiro = sys.argv[1]
 
-try:
-    ler_ementa(ficheiro,ementa)
-except OSError:
-    print(f"Erro: não foi possível abrir o ficheiro '{ficheiro}'.")
-    sys.exit(1)
-except (ValueError, IndexError):
-    print(f"Erro: o ficheiro '{ficheiro}' tem um formato inválido.")
-    sys.exit(1)
-
 # This could be done with a better OOP focus, like creating classes and object types, etc; which could help with the later hustle of accessing and modifying. But, I think it is simple enough for what is taught for now in the course. Aside, it would take some effort in learning how to make Python a more OOP focus language.

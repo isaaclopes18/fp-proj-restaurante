@@ -8,12 +8,7 @@ from ler_ementa import ementa, ficheiro, guardar_ementa
 
 
 def main():
-    try:
-        menu_principal()
-    except (KeyboardInterrupt, EOFError):
-        print("\nPrograma interrompido.")
-        guardar_ementa(ficheiro, ementa)
-
-
+    menu_principal()
+    
 if __name__ == "__main__":
     main()

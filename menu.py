@@ -64,11 +64,11 @@ def ementa_filtrada():
             mostrar_ementa(ementa, "bebida")
             opcoes_ementa()
         elif opcao == "5":
-            resultado = filtro_preco()
+            resultado = filtro_preco(ementa)
             mostrar_dicionario_ementa(resultado)
             opcoes_ementa()
         elif opcao == "6":
-            resultado = filtro_stock()
+            resultado = filtro_stock(ementa)
             mostrar_dicionario_ementa(resultado)
             opcoes_ementa()
         elif opcao == "0":

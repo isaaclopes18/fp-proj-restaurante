@@ -80,7 +80,6 @@ def contar_categoria(ementa, pedido, categoria):
 
 
 def atualizar_promos(codigo_removido, ementa, pedido, descontos_promo, cafes_gratis, promo_usada):
-    # descontos do produto retirado
     for desconto in descontos_promo.copy():
         tipo, codigo, valor = desconto
         if codigo == codigo_removido:
@@ -88,7 +87,7 @@ def atualizar_promos(codigo_removido, ementa, pedido, descontos_promo, cafes_gra
             if tipo == "entrada":
                 promo_usada = False
 
-    # a entrada grátis só se mantém se o pedido continuar acima de 30€
+    # a entrada grátis só se > 30€
     for desconto in descontos_promo.copy():
         tipo, codigo, valor = desconto
         base = calcular_subtotal(pedido, ementa) - calcular_descontos()
@@ -100,7 +99,6 @@ def atualizar_promos(codigo_removido, ementa, pedido, descontos_promo, cafes_gra
             promo_usada = False
             print("A entrada grátis foi retirada (pedido já não é superior a 30€).")
 
-    # cada café grátis precisa de entrada + prato + sobremesa
     for categoria in ["entrada", "prato", "sobremesa"]:
         cafes_gratis = min(cafes_gratis, contar_categoria(ementa, pedido, categoria))
 
