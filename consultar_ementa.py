@@ -13,7 +13,7 @@ def consultar_ementa(): # interface principal mostrar ao usuario
                 "Por favor, insira o numero que descreva o método de consulta desejado\n"
                 "1. Ementa completa\n"
                 "2. Ementa filtrada\n"
-                "Tipo de consulta: "
+                "Tipo de consulta(1-2): "
                 ).strip()
         match Consulta:
             case "1":
